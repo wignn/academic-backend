@@ -1,6 +1,11 @@
 mod config;
 mod database;
 mod routes;
+mod services;
+mod utils;
+mod errors;
+mod models;
+mod handlers;
 
 use axum::{
     http::{header, Method},
@@ -55,7 +60,7 @@ async fn main() -> anyhow::Result<()> {
     tracing::info!("Server running on http://{}", addr);
 
     let listener = tokio::net::TcpListener::bind(addr).await?;
-    // axum::serve(listener, app).await?;
+    axum::serve(listener, app).await?;
 
     Ok(())
 }
